@@ -8,7 +8,7 @@
 
 ## Abstract
 
-We evaluated four independently generated, single-file offline Three.js web applications (**Opus 5.6 [Medium]**, **Gemini 4 Neon [Medium]**, **6.3 Astra**, and **Grok 4.7 [High]**) tasked with executing a complex, real-world heavy-timber construction specification from scratch: reconstructing the **Navajo Fizz Grand Central Market** - a 7-building, 420,000+ board-foot post-and-beam commercial complex with nine auxiliary exterior structures - and producing a reproducible, geometry-driven lumber takeoff directly from the rendered 3D scene. Notably, Opus 5.6 and Gemini 4 Neon were both run at **Medium** reasoning effort, whereas Grok 4.7 was the only model run at **High** effort. Each submission was audited against the complete project brief and manufacturer/bidder reference drawings through static source-code analysis, live headless browser execution, quantitative takeoff verification, and multi-view visual inspection. Across a 100-point rubric spanning site fidelity, structural section accuracy, roof-intersection geometry, material/stock rules, viewer UX, and takeoff reporting, **Opus 5.6 (Medium) achieved 95/100 (A)**, **Gemini 4 Neon (Medium) achieved 85/100 (B)**, **6.3 Astra achieved 77/100 (C+)**, and **Grok 4.7 (High) achieved 46/100 (F)**. The results highlight a sharp divide in AI-generated AEC engineering software: while all four models solved the headline vertical elevation math (`32'-11"` ridge, `12'-8"` outer wall, `9'-4"` porch post), major accuracy gaps emerged in site-plan photogrammetry, 3D member orientation, cruciform roof intersections, commercial stock splitting, and takeoff surface accounting.
+We evaluated four independently generated, single-file offline Three.js web applications (**Opus 5.6 [Medium]**, **Gemini 4 Neon [Medium]**, **6.3 Astra [Medium]**, and **Grok 4.7 [High]**) tasked with executing a complex, real-world heavy-timber construction specification from scratch: reconstructing the **Navajo Fizz Grand Central Market** - a 7-building, 420,000+ board-foot post-and-beam commercial complex with nine auxiliary exterior structures - and producing a reproducible, geometry-driven lumber takeoff directly from the rendered 3D scene. Notably, Opus 5.6, Gemini 4 Neon, and 6.3 Astra were all run at **Medium** reasoning effort, whereas Grok 4.7 was the only model run at **High** effort. Each submission was audited against the complete project brief and manufacturer/bidder reference drawings through static source-code analysis, live headless browser execution, quantitative takeoff verification, and multi-view visual inspection. Across a 100-point rubric spanning site fidelity, structural section accuracy, roof-intersection geometry, material/stock rules, viewer UX, and takeoff reporting, **Opus 5.6 (Medium) achieved 95/100 (A)**, **Gemini 4 Neon (Medium) achieved 85/100 (B)**, **6.3 Astra (Medium) achieved 77/100 (C+)**, and **Grok 4.7 (High) achieved 46/100 (F)**. The results highlight a sharp divide in AI-generated AEC engineering software: while all four models solved the headline vertical elevation math (`32'-11"` ridge, `12'-8"` outer wall, `9'-4"` porch post), major accuracy gaps emerged in site-plan photogrammetry, 3D member orientation, cruciform roof intersections, commercial stock splitting, and takeoff surface accounting.
 
 ---
 
@@ -44,7 +44,7 @@ All company branding and crests were removed from each model prior to capture so
 
 Each model was loaded offline in headless Chromium (`1280×760`), verified for zero runtime/console errors, audited at the source-code level, and scored on a weighted 100-point rubric:
 
-| Evaluation Category (Weight) | Opus 5.6 (Medium) | Gemini 4 Neon (Medium) | 6.3 Astra | Grok 4.7 (High) |
+| Evaluation Category (Weight) | Opus 5.6 (Medium) | Gemini 4 Neon (Medium) | 6.3 Astra (Medium) | Grok 4.7 (High) |
 |---|:---:|:---:|:---:|:---:|
 | **1. Site Layout & Client-View Alignment (15%)** | **15 / 15** | 9 / 15 | 10 / 15 | 5 / 15 |
 | **2. Section, Framing & Hardware Geometry (25%)** | **24 / 25** | 18 / 25 | 19 / 25 | 10 / 25 |
@@ -55,7 +55,7 @@ Each model was loaded offline in headless Chromium (`1280×760`), verified for z
 | **TOTAL SCORE** | **95 / 100 (A)** | **85 / 100 (B)** | **77 / 100 (C+)** | **46 / 100 (F)** |
 
 > [!NOTE]
-> **Reasoning effort:** Opus 5.6 and Gemini 4 Neon were both run at **Medium** effort; Grok 4.7 was the only model run at **High** effort.  
+> **Reasoning effort:** Opus 5.6, Gemini 4 Neon, and 6.3 Astra were all run at **Medium** effort; Grok 4.7 was the only model run at **High** effort.  
 > **Header crest check:** In the original un-scrubbed deliverables, Opus 5.6 lost 2 points in Category 6 for omitting the required brand crest image in its header (even though CSS styling for it existed), and Grok 4.7 High lost 1 point for substituting a generic A-frame SVG icon, whereas Gemini 4 Neon and 6.3 Astra both embedded the crest cleanly.
 
 ---
