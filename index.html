@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Navajo Fizz Grand Central Market - 3D Timber Frame Benchmark</title>
+<style>
+  :root {
+    --oxide: #9A3412;
+    --deep-oxide: #7D2A0E;
+    --charcoal: #1A1714;
+    --cream: #F3EFE6;
+    --sand: #E6DFD2;
+    --bar-h: 50px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: var(--charcoal); color: var(--cream);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    height: var(--bar-h);
+    background: var(--charcoal);
+    border-bottom: 2px solid var(--oxide);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; gap: 12px; position: relative; z-index: 30;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--oxide); flex: none;
+  }
+  .title {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .title span { color: #A8A29E; font-weight: 400; margin-left: 6px; font-size: 12px; }
+  .switcher {
+    display: flex; align-items: center; gap: 6px;
+    background: #27231F; padding: 4px; border-radius: 8px;
+    border: 1px solid rgba(230,223,210,0.14);
+  }
+  .tab {
+    appearance: none; border: none; background: transparent; color: #D6D3D1;
+    font: 600 12px/1 inherit; padding: 7px 12px; border-radius: 6px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    transition: background 0.15s, color 0.15s; white-space: nowrap;
+  }
+  .tab:hover { background: rgba(243,239,230,0.08); color: #fff; }
+  .tab.active { background: var(--oxide); color: #fff; }
+  .badge {
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); font-variant-numeric: tabular-nums;
+  }
+  .tab.active .badge { background: rgba(26,23,20,0.35); }
+  .actions {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .act {
+    appearance: none; border: 1px solid rgba(230,223,210,0.22);
+    background: #27231F; color: var(--cream); text-decoration: none;
+    font: 600 11.5px/1 inherit; padding: 7px 10px; border-radius: 6px;
+    cursor: pointer; white-space: nowrap; transition: border-color 0.15s, background 0.15s;
+  }
+  .act:hover { border-color: var(--oxide); background: #332D27; }
+  .act.on { background: var(--oxide); border-color: var(--oxide); }
+  main {
+    position: relative; width: 100%; height: calc(100vh - var(--bar-h));
+    background: var(--sand);
+  }
+  iframe {
+    width: 100%; height: 100%; border: 0; display: block; background: var(--sand);
+  }
+  .notes {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: min(640px, calc(100vw - 24px)); max-height: calc(100% - 24px);
+    overflow: auto; background: rgba(243,239,230,0.97); color: var(--charcoal);
+    border: 1px solid #cfc5b3; border-top: 4px solid var(--oxide);
+    border-radius: 10px; padding: 14px 16px; z-index: 25;
+    box-shadow: 0 14px 38px rgba(0,0,0,0.32); display: none;
+  }
+  .notes.open { display: block; }
+  .notes-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .notes-hdr h2 { margin: 0; font-size: 15px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+  }
+  .kpi {
+    background: #fff; border: 1px solid var(--sand); border-radius: 6px; padding: 7px 9px;
+  }
+  .kpi small { display: block; font-size: 10px; color: var(--oxide); font-weight: 700; text-transform: uppercase; }
+  .kpi strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .notes ul { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45; }
+  .notes li { margin-bottom: 4px; }
+  .notes h3 { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--deep-oxide); }
+  .close-btn {
+    border: 1px solid #cfc5b3; background: #fff; color: var(--charcoal);
+    border-radius: 5px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  @media (max-width: 820px) {
+    .title span, .hide-sm { display: none; }
+    header { padding: 0 8px; gap: 6px; }
+    .tab { padding: 6px 8px; font-size: 11px; }
+    .kpis { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <div class="title">Navajo Fizz 3D Benchmark <span>Heavy-Timber Modeling &amp; Takeoff</span></div>
+    </div>
+
+    <nav class="switcher" aria-label="Select 3D Model">
+      <button class="tab active" data-model="opus-5.6">Opus 5.6 <span class="badge">95</span></button>
+      <button class="tab" data-model="gemini-4-neon">Gemini 4 Neon <span class="badge">85</span></button>
+      <button class="tab" data-model="6.3-astra">6.3 Astra <span class="badge">77</span></button>
+      <button class="tab" data-model="grok-4.7-high">Grok 4.7 High <span class="badge">46</span></button>
+    </nav>
+
+    <div class="actions">
+      <button class="act" id="btn-notes" aria-expanded="false">Audit Notes</button>
+      <a class="act hide-sm" id="btn-raw" href="./models/opus-5.6.html" target="_blank" rel="noopener">Open Full ↗</a>
+      <a class="act" href="https://github.com/conficked/navajo-fizz-3d-benchmark#readme" target="_blank" rel="noopener">Paper &amp; Repo</a>
+    </div>
+  </header>
+
+  <main>
+    <iframe id="viewer" src="./models/opus-5.6.html" title="3D Timber Frame Benchmark Viewer" allowfullscreen></iframe>
+
+    <section class="notes" id="notes" aria-label="Model Audit Notes">
+      <div class="notes-hdr">
+        <h2 id="n-title">Opus 5.6 - 95 / 100 (1st Place)</h2>
+        <button class="close-btn" id="n-close">Close</button>
+      </div>
+      <div class="kpis" id="n-kpis"></div>
+      <h3>Key Strengths</h3>
+      <ul id="n-pros"></ul>
+      <h3>Identified Defects</h3>
+      <ul id="n-cons"></ul>
+    </section>
+  </main>
+
+  <script>
+    const MODELS = {
+      "opus-5.6": {
+        src: "./models/opus-5.6.html",
+        title: "Opus 5.6 - 95 / 100 (Grade A · 1st Place)",
+        bf: "420,811 BF",
+        ply: "2,792 roof / 1,580 wall sh",
+        stock: "Split ≤ 16' fascia / ≤ 12' rake",
+        pros: [
+          "Exact angled pentagonal site, diagonal parking, and symmetric hall rotations matching client renders.",
+          "Calibrated client-view cameras with interactive opacity overlay slider for direct geometric verification.",
+          "True isolated Bent 5 section with mitered cuts, 2\" seat-notched rafters, steel T/I/R plates, and tension rod.",
+          "39 unconfirmed Main Entrance bearings explicitly flagged for engineering review.",
+          "Live 3D viewport material filter, hover + click inspection with Next Layer cycling, and 5-tab takeoff modal."
+        ],
+        cons: [
+          "Original submission omitted the required brand crest image in the top-left header.",
+          "Adds gable-end 8×8 jamb posts (transparently documented in Assumptions as not named in the brief).",
+          "Print/CSV exports active tab rather than bundling an optional 6-individual-hall print set."
+        ]
+      },
+      "gemini-4-neon": {
+        src: "./models/gemini-4-neon.html",
+        title: "Gemini 4 Neon - 85 / 100 (Grade B · 2nd Place)",
+        bf: "415,629 BF",
+        ply: "2,834 roof / 1,534 wall sh",
+        stock: "Unsplit 22' fascia / 20' rake",
+        pros: [
+          "Best takeoff reporting package: 5-tab modal with KPI strip, full multi-section CSV, 1-page-per-tab print PDF, and optional 6-hall print set.",
+          "Explicitly tags uncertain auxiliary locations (E5, E6, E7) as Unconfirmed.",
+          "Accurately implements continuous 4/12 lower roof, 4 valley rafters, 84'/60' crossing toggle, and P1 repositioning."
+        ],
+        cons: [
+          "Omits 8×10 porch tie beams and 6×8 porch knee braces entirely; lean-to tie sits at 11'-11\" instead of 9'-0\" clear.",
+          "Bent Section preset isolates all 9 stacked bents of Hall E instead of a single isolated bent.",
+          "Generic rectangular site with Halls A–D shifted off-center west; crossing side walls slice through lean-to roofs.",
+          "Orders unsplit 22' 1×12 fascia and 20' 2×6 rake plates; lumps Trees, Planters, and Vehicles into one toggle."
+        ]
+      },
+      "6.3-astra": {
+        src: "./models/6.3-astra.html",
+        title: "6.3 Astra - 77 / 100 (Grade C+ · 3rd Place)",
+        bf: "434,522 BF",
+        ply: "2,818 roof / 1,502 wall sh",
+        stock: "Unsplit 22' fascia / 20' rake",
+        pros: [
+          "Accurate core section elevations, continuous 4/12 lower roof, and true single-bent isolation.",
+          "Correctly implements all material grade/finish/treatment rules, 3%/10% waste, and even-piece/even-sheet rounding.",
+          "Compact single-file offline bundle with 84'/60' crossing toggle and 2-point snap/surface measurement."
+        ],
+        cons: [
+          "No in-viewer takeoff UI, site rollup, assumptions tab, or print/PDF export (flat CSV download only).",
+          "Missing material filter; generic square parking lot on a checkerboard floor with approximate hall angles.",
+          "Orders unsplit 22' 1×12 fascia and 20' 2×6 rake plates; centerline-only cuts with no steel T-plates or tension rods.",
+          "Invents interface posts and transfer rafters at ±15' without flagging unconfirmed bearings."
+        ]
+      },
+      "grok-4.7-high": {
+        src: "./models/grok-4.7-high.html",
+        title: "Grok 4.7 High - 46 / 100 (Grade F · 4th Place)",
+        bf: "359,948 BF (under)",
+        ply: "3,948 roof (+41%) / 1,410 wall (+1,160 bug)",
+        stock: "Split 12'/14' fascia · unsplit 22' rake",
+        pros: [
+          "Exact vertical section elevation math (32'-11\" ridge, 12'-8\" wall, 9'-4\" porch, 2'-5\" clerestory) verified by self-check.",
+          "Explicitly flags unconfirmed Main Entrance bearings and valley splices; granular layer & individual aux toggles.",
+          "Compact 551 KB single-file offline viewer with zero runtime errors and 2-point measurement with 96' sanity check."
+        ],
+        cons: [
+          "Hammer beams, posts, and braces project OUTWARD (15'→20') instead of inward, poking out through the 4/12 lean-to roofs; collar braces poke through the 10/12 roof.",
+          "Lean-to and porch ties slope at 4/12 under the rafters instead of sitting horizontally at 9'-0\" clear.",
+          "Main Entrance wings are separated by a 30' open gap and do not intersect the crossing; rigid 90° U-shaped site layout; P1 pergola does not move on 84'/60' toggle.",
+          "Severe takeoff bugs: double-counts gable roof plywood (4× instead of 2× = 3,948 sh), counts siding surfaces as 1,160 bogus CDX sheets, and hardcodes 30' primary ties to 16' stock."
+        ]
+      }
+    };
+
+    const viewer = document.getElementById("viewer");
+    const rawLink = document.getElementById("btn-raw");
+    const notes = document.getElementById("notes");
+    const btnNotes = document.getElementById("btn-notes");
+    const tabs = document.querySelectorAll(".tab");
+
+    function selectModel(key, updateHash = true) {
+      const m = MODELS[key] ? key : "opus-5.6";
+      const cfg = MODELS[m];
+      viewer.src = cfg.src;
+      rawLink.href = cfg.src;
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.model === m));
+      document.getElementById("n-title").textContent = cfg.title;
+      document.getElementById("n-kpis").innerHTML = `
+        <div class="kpi"><small>Site Order Lumber (84')</small><strong>${cfg.bf}</strong></div>
+        <div class="kpi"><small>Plywood Order</small><strong>${cfg.ply}</strong></div>
+        <div class="kpi"><small>Trim / Rake Stock</small><strong>${cfg.stock}</strong></div>
+      `;
+      document.getElementById("n-pros").innerHTML = cfg.pros.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("n-cons").innerHTML = cfg.cons.map(x => `<li>${x}</li>`).join("");
+      if (updateHash) history.replaceState(null, "", "#" + m);
+    }
+
+    tabs.forEach(t => t.addEventListener("click", () => selectModel(t.dataset.model)));
+    btnNotes.addEventListener("click", () => {
+      const open = notes.classList.toggle("open");
+      btnNotes.classList.toggle("on", open);
+      btnNotes.setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("n-close").addEventListener("click", () => {
+      notes.classList.remove("open");
+      btnNotes.classList.remove("on");
+      btnNotes.setAttribute("aria-expanded", "false");
+    });
+
+    const initial = location.hash.replace("#", "");
+    selectModel(MODELS[initial] ? initial : "opus-5.6", false);
+  </script>
+</body>
+</html>
